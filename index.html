@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mary Gendron — Financial Econometrician</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper: #edeade;
+    --paper-line: #dcd8c8;
+    --ink: #1a2230;
+    --ink-soft: #4b5566;
+    --forest: #23503f;
+    --forest-deep: #163329;
+    --brass: #9a6b2c;
+    --navy: #172038;
+    --card: #f6f4ea;
+    --radius: 2px;
+    --max: 980px;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body{
+    margin:0;
+    background: var(--paper);
+    background-image:
+      linear-gradient(var(--paper-line) 1px, transparent 1px);
+    background-size: 100% 32px;
+    color: var(--ink);
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    line-height: 1.55;
+  }
+
+  a { color: inherit; }
+
+  .wrap{
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 0 28px;
+  }
+
+  .mono{
+    font-family: 'IBM Plex Mono', monospace;
+    letter-spacing: 0.02em;
+  }
+
+  /* ---------- NAV ---------- */
+  nav{
+    position: sticky;
+    top:0;
+    z-index: 20;
+    background: rgba(237,234,222,0.92);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--paper-line);
+  }
+  nav .wrap{
+    display:flex;
+    align-items:center;
+    justify-content: space-between;
+    height: 56px;
+  }
+  .nav-mark{
+    font-family:'Fraunces', serif;
+    font-weight: 600;
+    font-size: 1.05rem;
+  }
+  .nav-links{
+    display:flex;
+    gap: 24px;
+    list-style:none;
+    margin:0; padding:0;
+    font-size: 0.82rem;
+  }
+  .nav-links a{
+    text-decoration:none;
+    color: var(--ink-soft);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    padding: 4px 2px;
+    border-bottom: 1px solid transparent;
+  }
+  .nav-links a:hover, .nav-links a:focus-visible{
+    border-bottom: 1px solid var(--forest);
+    color: var(--forest);
+  }
+
+  /* ---------- HERO ---------- */
+  header.hero{
+    padding: 72px 0 40px;
+    border-bottom: 1px solid var(--paper-line);
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--forest);
+    margin-bottom: 18px;
+  }
+  h1.name{
+    font-family:'Fraunces', serif;
+    font-weight: 500;
+    font-size: clamp(2.6rem, 7vw, 4.6rem);
+    line-height: 1.02;
+    margin: 0 0 14px;
+    color: var(--navy);
+  }
+  .role-line{
+    font-size: clamp(1.05rem, 2.4vw, 1.35rem);
+    color: var(--ink-soft);
+    max-width: 620px;
+    margin: 0 0 30px;
+  }
+  .role-line strong{ color: var(--ink); font-weight: 600; }
+
+  .contact-row{
+    display:flex;
+    flex-wrap: wrap;
+    gap: 8px 22px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 0.82rem;
+    color: var(--ink-soft);
+    margin-bottom: 44px;
+  }
+  .contact-row a{ text-decoration:none; border-bottom: 1px solid var(--paper-line); }
+  .contact-row a:hover{ border-bottom-color: var(--forest); color: var(--forest); }
+
+  /* signature: career time-series line */
+  .signature{ width:100%; height: auto; display:block; }
+  .signature path.line{
+    fill:none;
+    stroke: var(--forest);
+    stroke-width: 2;
+    stroke-dasharray: 900;
+    stroke-dashoffset: 900;
+    animation: draw 2.1s cubic-bezier(.4,0,.2,1) forwards 0.2s;
+  }
+  .signature circle{
+    fill: var(--paper);
+    stroke: var(--brass);
+    stroke-width: 2;
+    opacity: 0;
+    animation: pop 0.5s ease forwards;
+  }
+  .signature .lbl{
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 10.5px;
+    fill: var(--ink-soft);
+    opacity: 0;
+    animation: pop 0.5s ease forwards;
+  }
+  @keyframes draw{ to{ stroke-dashoffset: 0; } }
+  @keyframes pop{ to{ opacity:1; } }
+  @media (prefers-reduced-motion: reduce){
+    .signature path.line{ animation:none; stroke-dashoffset:0; }
+    .signature circle, .signature .lbl{ animation:none; opacity:1; }
+  }
+
+  /* ---------- SECTION SHELL ---------- */
+  section{ padding: 56px 0; border-bottom: 1px solid var(--paper-line); }
+  section:last-of-type{ border-bottom:none; }
+  .sec-head{
+    display:flex;
+    align-items: baseline;
+    gap: 14px;
+    margin-bottom: 30px;
+  }
+  .sec-num{
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--brass);
+  }
+  h2{
+    font-family:'Fraunces', serif;
+    font-weight: 500;
+    font-size: 1.7rem;
+    margin: 0;
+    color: var(--navy);
+  }
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{
+    display:grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 48px;
+  }
+  .summary p{ font-size: 1.02rem; color: var(--ink); max-width: 54ch; }
+  .skills-list{
+    list-style:none; margin:0; padding:0;
+    display:flex; flex-wrap:wrap; gap:8px;
+  }
+  .skills-list li{
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 0.74rem;
+    padding: 6px 10px;
+    background: var(--card);
+    border: 1px solid var(--paper-line);
+    color: var(--ink-soft);
+  }
+
+  /* ---------- EXPERIENCE ---------- */
+  .role{
+    display:grid;
+    grid-template-columns: 170px 1fr;
+    gap: 24px;
+    padding: 26px 0;
+    border-top: 1px solid var(--paper-line);
+  }
+  .role:first-of-type{ border-top: none; }
+  .role-meta{ font-family:'IBM Plex Mono', monospace; font-size: 0.78rem; color: var(--ink-soft); }
+  .role-meta .dates{ color: var(--forest); font-weight:500; display:block; margin-bottom: 6px; }
+  .role-body h3{
+    font-family:'Fraunces', serif;
+    font-size: 1.22rem;
+    font-weight:600;
+    margin: 0 0 2px;
+    color: var(--navy);
+  }
+  .role-body .org{ color: var(--ink-soft); font-size: 0.92rem; margin-bottom: 14px; }
+  .role-body ul{ margin: 0; padding-left: 18px; }
+  .role-body li{ margin-bottom: 9px; font-size: 0.96rem; }
+  .role-body li::marker{ color: var(--brass); }
+
+  /* ---------- PROJECTS ---------- */
+  .proj-grid{
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .proj-card{
+    background: var(--card);
+    border: 1px solid var(--paper-line);
+    padding: 22px 20px 20px;
+    display:flex;
+    flex-direction:column;
+  }
+  .proj-card h3{
+    font-family:'Fraunces', serif;
+    font-size: 1.06rem;
+    font-weight:600;
+    margin: 0 0 12px;
+    color: var(--navy);
+    line-height:1.25;
+  }
+  .proj-stat{
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--forest);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    border-top: 1px dashed var(--paper-line);
+    margin-top: 14px;
+    padding-top: 10px;
+  }
+  .proj-card p{ font-size: 0.9rem; color: var(--ink-soft); margin: 0 0 10px; }
+  .proj-card p strong{ color: var(--ink); font-weight:600; }
+
+  /* ---------- EDU / CERTS ---------- */
+  .edu-grid{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+  }
+  .edu-item{ margin-bottom: 22px; }
+  .edu-item .dates{ font-family:'IBM Plex Mono', monospace; font-size: 0.74rem; color: var(--forest); }
+  .edu-item h3{ font-family:'Fraunces', serif; font-size: 1.08rem; margin: 3px 0 2px; color: var(--navy); }
+  .edu-item .school{ color: var(--ink-soft); font-size: 0.9rem; }
+  .cert-list{ list-style:none; margin:0; padding:0; }
+  .cert-list li{
+    padding: 12px 0;
+    border-top: 1px solid var(--paper-line);
+    font-size: 0.92rem;
+  }
+  .cert-list li:first-child{ border-top:none; }
+  .cert-list .cert-org{ display:block; font-family:'IBM Plex Mono', monospace; font-size: 0.74rem; color: var(--ink-soft); margin-top:3px; }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    padding: 50px 0 60px;
+    text-align:center;
+  }
+  footer .fname{
+    font-family:'Fraunces', serif;
+    font-size: 1.5rem;
+    color: var(--navy);
+    margin-bottom: 10px;
+  }
+  footer .flinks{
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 0.82rem;
+  }
+  footer .flinks a{ text-decoration:none; border-bottom:1px solid var(--paper-line); margin: 0 10px; }
+  footer .flinks a:hover{ border-bottom-color: var(--forest); color: var(--forest); }
+
+  /* ---------- TICKER ---------- */
+  .ticker{
+    border-top: 1px solid var(--paper-line);
+    border-bottom: 1px solid var(--paper-line);
+    background: var(--navy);
+    overflow: hidden;
+    white-space: nowrap;
+    padding: 10px 0;
+  }
+  .ticker-track{
+    display:inline-block;
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 0.76rem;
+    letter-spacing: 0.05em;
+    color: #d8d3c2;
+    animation: scroll 32s linear infinite;
+  }
+  .ticker-track span{ margin: 0 26px; }
+  .ticker-track .up::before{ content:"▲ "; color:#7fb88a; }
+  @keyframes scroll{ from{ transform: translateX(0);} to{ transform: translateX(-50%);} }
+  @media (prefers-reduced-motion: reduce){ .ticker-track{ animation:none; } }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 760px){
+    .about-grid, .edu-grid{ grid-template-columns: 1fr; gap: 30px; }
+    .proj-grid{ grid-template-columns: 1fr; }
+    .role{ grid-template-columns: 1fr; gap: 8px; }
+    .nav-links{ gap: 14px; }
+    header.hero{ padding: 48px 0 30px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <span class="nav-mark">M. Gendron</span>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Financial Econometrician — Boston, MA</div>
+    <h1 class="name">Mary Gendron</h1>
+    <p class="role-line">Twelve years turning market noise into decisions institutions can act on — <strong>econometric modeling</strong>, <strong>valuation</strong>, and <strong>Python-based risk analysis</strong> for clients who need the numbers to hold up under scrutiny.</p>
+    <div class="contact-row">
+      <a href="mailto:marygendron91@gmail.com">marygendron91@gmail.com</a>
+      <a href="http://www.linkedin.com/in/marygendronfinance" target="_blank" rel="noopener">linkedin.com/in/marygendronfinance</a>
+      <span>Tempe, Arizona</span>
+    </div>
+
+    <svg class="signature" viewBox="0 0 920 130" preserveAspectRatio="none" role="img" aria-label="Timeline of career milestones from 2008 to present">
+      <path class="line" d="M10,100 C120,95 150,60 220,55 C300,48 320,80 400,72 C480,64 500,20 580,18 C660,16 690,45 760,40 C830,36 860,15 910,12" />
+      <circle cx="10" cy="100" r="4" style="animation-delay:2.0s"/>
+      <text class="lbl" x="2" y="118" style="animation-delay:2.1s">2008 · ASU</text>
+
+      <circle cx="220" cy="55" r="4" style="animation-delay:2.2s"/>
+      <text class="lbl" x="195" y="42" style="animation-delay:2.3s">2012 · Capco</text>
+
+      <circle cx="400" cy="72" r="4" style="animation-delay:2.4s"/>
+      <text class="lbl" x="360" y="95" style="animation-delay:2.5s">2015 · Columbia</text>
+
+      <circle cx="580" cy="18" r="4" style="animation-delay:2.6s"/>
+      <text class="lbl" x="530" y="12" style="animation-delay:2.7s">2019 · FMVA</text>
+
+      <circle cx="760" cy="40" r="4" style="animation-delay:2.8s"/>
+      <text class="lbl" x="710" y="60" style="animation-delay:2.9s">2020 · Brattle</text>
+
+      <circle cx="910" cy="12" r="5" style="animation-delay:3.0s"/>
+      <text class="lbl" x="845" y="28" style="animation-delay:3.1s">Present</text>
+    </svg>
+  </div>
+</header>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span class="up">ECONOMETRIC MODELING</span><span class="up">PYTHON · SCIKIT-LEARN</span><span class="up">DCF VALUATION</span><span class="up">CREDIT RISK</span><span class="up">TIME-SERIES ANALYSIS</span><span class="up">REGULATORY CONSULTING</span>
+    <span class="up">ECONOMETRIC MODELING</span><span class="up">PYTHON · SCIKIT-LEARN</span><span class="up">DCF VALUATION</span><span class="up">CREDIT RISK</span><span class="up">TIME-SERIES ANALYSIS</span><span class="up">REGULATORY CONSULTING</span>
+  </div>
+</div>
+
+<section id="about">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num mono">01</span><h2>About</h2></div>
+    <div class="about-grid">
+      <div class="summary">
+        <p>Finance professional with 12 years of hands-on experience spanning financial analysis and econometric research, complemented by advanced graduate training in financial economics. Skilled in financial modeling, valuation, quantitative analysis, and Python-based econometric methods, with a track record of translating complex financial data into clear, actionable recommendations for stakeholders and clients.</p>
+      </div>
+      <ul class="skills-list">
+        <li>Financial Modeling &amp; Valuation</li>
+        <li>Econometric Modeling</li>
+        <li>Python for Quantitative Finance</li>
+        <li>Credit &amp; Risk Analysis</li>
+        <li>Data Analysis &amp; Forecasting</li>
+        <li>Financial Reporting</li>
+        <li>Statistical Analysis</li>
+        <li>Client &amp; Stakeholder Communication</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num mono">02</span><h2>Experience</h2></div>
+
+    <div class="role">
+      <div class="role-meta">
+        <span class="dates">2020 — Present</span>
+        Boston, MA
+      </div>
+      <div class="role-body">
+        <h3>Financial Econometrician</h3>
+        <div class="org">Brattle Group</div>
+        <ul>
+          <li>Developing econometric models to forecast market and credit risk trends using Python and statistical software, enabling clients to anticipate portfolio exposure shifts ahead of quarterly reviews.</li>
+          <li>Analyzing large-scale financial and economic datasets using regression and time-series techniques, delivering findings that informed litigation and regulatory consulting engagements for institutional clients.</li>
+          <li>Building valuation and damages models using discounted cash flow and comparable analysis methods, supporting expert testimony that contributed to favorable case outcomes for clients.</li>
+          <li>Automating recurring data-cleaning and reporting workflows using Python scripts, reducing analyst turnaround time on client deliverables by a significant margin.</li>
+          <li>Collaborating with cross-functional teams of economists and analysts using structured research protocols, improving the consistency and accuracy of client-facing reports.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="role">
+      <div class="role-meta">
+        <span class="dates">2012 — 2019</span>
+        London, UK
+      </div>
+      <div class="role-body">
+        <h3>Financial Analyst</h3>
+        <div class="org">Capco</div>
+        <ul>
+          <li>Prepared detailed financial models and valuation analyses using Excel and industry-standard forecasting techniques, supporting investment and advisory recommendations for banking clients.</li>
+          <li>Conducted variance and trend analysis on client financial statements using ratio analysis and benchmarking tools, identifying cost-saving opportunities that improved client profitability.</li>
+          <li>Supported due diligence engagements by evaluating target company financials using comparable company and precedent transaction analysis, contributing to informed deal recommendations.</li>
+          <li>Produced monthly and quarterly financial reports using standardized reporting templates, improving reporting accuracy and turnaround time for senior stakeholders.</li>
+          <li>Partnered with risk and compliance teams using established regulatory frameworks to assess credit exposure, strengthening client risk management practices.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num mono">03</span><h2>Independent Projects</h2></div>
+    <div class="proj-grid">
+
+      <div class="proj-card">
+        <h3>Credit Risk Scoring Model — Digital Lending Platform</h3>
+        <p>Built a credit risk scoring model using Python (scikit-learn) and logistic regression on borrower repayment data. Designed a feature engineering pipeline with pandas and SQL to consolidate transaction, income, and repayment history.</p>
+        <p>Validated performance using cross-validation and ROC/AUC analysis.</p>
+        <div class="proj-stat">Default prediction accuracy ↑ vs. legacy rules-based system</div>
+      </div>
+
+      <div class="proj-card">
+        <h3>Robo-Advisory Portfolio Optimization Tool</h3>
+        <p>Developed a portfolio optimization tool using Python (NumPy, SciPy) and Modern Portfolio Theory to generate risk-adjusted asset allocations for retail investors. Backtested against 10+ years of market data.</p>
+        <p>Presented dashboards that shaped a fintech startup's automated advisory feature.</p>
+        <div class="proj-stat">Sharpe ratio improved vs. 60/40 benchmark</div>
+      </div>
+
+      <div class="proj-card">
+        <h3>Fraud Detection Analytics — Payments Platform</h3>
+        <p>Built an anomaly-detection model using Python and econometric time-series techniques to flag suspicious transaction patterns. Analyzed transaction-level data via clustering and statistical outlier methods.</p>
+        <p>Integrated into a real-time monitoring workflow with the engineering team.</p>
+        <div class="proj-stat">False-positive fraud alerts ↓ during pilot</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num mono">04</span><h2>Education &amp; Certifications</h2></div>
+    <div class="edu-grid">
+      <div>
+        <div class="edu-item">
+          <div class="dates mono">2015 — 2017</div>
+          <h3>Master of Science, Financial Economics</h3>
+          <div class="school">Columbia Business School — New York, NY</div>
+        </div>
+        <div class="edu-item">
+          <div class="dates mono">2008 — 2012</div>
+          <h3>Bachelor of Science, Finance</h3>
+          <div class="school">Arizona State University — Tempe, AZ</div>
+        </div>
+      </div>
+      <ul class="cert-list">
+        <li>Certified Financial Modeling &amp; Valuation Analyst (FMVA)<span class="cert-org">CFI, 2019</span></li>
+        <li>Python for Finance / Quantitative Finance Track<span class="cert-org">Coursera, 2017</span></li>
+        <li>Commercial Banking &amp; Credit Analyst (CBCA)<span class="cert-org">Corporate Finance Institute, 2015</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="fname">Let's talk numbers.</div>
+    <div class="flinks">
+      <a href="mailto:marygendron91@gmail.com">marygendron91@gmail.com</a>
+      <a href="http://www.linkedin.com/in/marygendronfinance" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
